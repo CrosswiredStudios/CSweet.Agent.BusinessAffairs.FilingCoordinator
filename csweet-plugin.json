@@ -1,0 +1,176 @@
+{
+  "$schema": "https://raw.githubusercontent.com/CrosswiredStudios/CSweet.Agent.Sdk/main/schemas/csweet-plugin.v2.schema.json",
+  "manifestVersion": "2.0",
+  "kind": "agent",
+  "rolePolicy": {
+    "baseType": "individual-contributor",
+    "profile": "individual-contributor.v1",
+    "requiresProject": false,
+    "declaredRoleKeys": [
+      "filing-coordinator"
+    ],
+    "specializationKeys": [
+      "filing-guide"
+    ]
+  },
+  "id": "com.csweet.business-affairs.filing-coordinator",
+  "name": "Filing Coordinator",
+  "version": "0.1.0",
+  "publisher": {
+    "id": "com.csweet",
+    "name": "C-Sweet"
+  },
+  "runtime": {
+    "type": "dotnet-project",
+    "projectPath": "src/CSweet.Agent.BusinessAffairs.FilingCoordinator/CSweet.Agent.BusinessAffairs.FilingCoordinator.csproj",
+    "targetFramework": "net10.0",
+    "defaultActivationMode": "OnDemand",
+    "defaultTickFrequencySeconds": 300,
+    "supportsMultipleInstallations": true,
+    "maximumConcurrentJobs": 1
+  },
+  "protocol": {
+    "minimumVersion": "2.0",
+    "maximumVersion": "2.x"
+  },
+  "provides": [
+    {
+      "name": "business-affairs.filing-guide.v1",
+      "description": "Prepares a guided handoff to an issuing office or professional for a reviewed business or IP packet.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9:_-]+$"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "us",
+              "ca",
+              "de",
+              "wy",
+              "patent",
+              "trademark",
+              "copyright",
+              "permit",
+              "annual-report"
+            ]
+          },
+          "procedure": {
+            "type": "string",
+            "enum": [
+              "sole",
+              "llc",
+              "corporation",
+              "partnership",
+              "individual",
+              "company",
+              "unknown",
+              "trademark",
+              "copyright",
+              "permit",
+              "annual-report"
+            ]
+          },
+          "packetHash": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "sourceHash": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "idempotencyKey",
+          "source",
+          "procedure",
+          "packetHash",
+          "sourceHash"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "packetHash": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "sourceHash": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "local",
+                "registry",
+                "practitioner",
+                "patent-center",
+                "mark",
+                "work",
+                "issuer",
+                "verify",
+                "receipt"
+              ]
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "packetHash",
+          "sourceHash",
+          "steps"
+        ],
+        "additionalProperties": false
+      },
+      "executionTimeoutSeconds": 30,
+      "idempotency": "caller-key",
+      "riskClass": "standard"
+    }
+  ],
+  "requires": [],
+  "events": {
+    "subscribes": []
+  },
+  "configuration": [],
+  "credentials": [],
+  "webAccess": {
+    "mode": "None",
+    "rules": []
+  },
+  "ui": [],
+  "catalog": {
+    "summary": "Prepares a guided handoff to an issuing office or professional for a reviewed business or IP packet.",
+    "longDescription": "Prepares a guided handoff to an issuing office or professional for a reviewed business or IP packet. AI self-help only. Cannot advise, sign, pay, file or represent anyone.",
+    "accentColor": "#266461",
+    "category": "Business Affairs",
+    "role": {
+      "key": "filing-coordinator",
+      "name": "Filing Coordinator"
+    },
+    "keywords": [
+      "filing preparation",
+      "owner handoff",
+      "receipts"
+    ],
+    "documentationUrl": "README.md"
+  }
+}

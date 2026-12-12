@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/CSweet.Agent.BusinessAffairs.FilingCoordinator/CSweet.Agent.BusinessAffairs.FilingCoordinator.csproj" />
+  <Project Path="tests/CSweet.Agent.BusinessAffairs.FilingCoordinator.Tests/CSweet.Agent.BusinessAffairs.FilingCoordinator.Tests.csproj" />
+</Solution>
