@@ -15,7 +15,7 @@
   },
   "id": "com.csweet.business-affairs.filing-coordinator",
   "name": "Filing Coordinator",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": {
     "id": "com.csweet",
     "name": "C-Sweet"
@@ -158,6 +158,7 @@
   },
   "ui": [],
   "catalog": {
+    "license": { "spdxId": "LicenseRef-Unspecified" },
     "summary": "Prepares a guided handoff to an issuing office or professional for a reviewed business or IP packet.",
     "longDescription": "Prepares a guided handoff to an issuing office or professional for a reviewed business or IP packet. AI self-help only. Cannot advise, sign, pay, file or represent anyone.",
     "accentColor": "#266461",
